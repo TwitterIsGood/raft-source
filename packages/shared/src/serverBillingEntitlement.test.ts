@@ -93,8 +93,8 @@ describe("serverBillingEntitlement", () => {
   });
 
   describe("resolveServerBillingPlanSource", () => {
-    it("resolves missing or Free servers to free", () => {
-      expect(resolveEffectiveServerBillingPlan(null, NOW)).toBe("free");
+    it("resolves missing servers to founder and explicit Free servers to free", () => {
+      expect(resolveEffectiveServerBillingPlan(null, NOW)).toBe("founder");
       expect(resolveServerBillingPlanSource({ serverPlan: "free" }, NOW)).toMatchObject({
         plan: "free",
         source: "server",

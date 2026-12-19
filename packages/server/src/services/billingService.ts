@@ -277,7 +277,7 @@ export async function getBillingSummary(serverId: string) {
     appsumoBillingReserved,
     plan: entitlement.plan,
     displayName: PLAN_CONFIG[entitlement.plan].displayName,
-    serverPlan: server?.plan ?? "free",
+    serverPlan: server?.plan ?? "founder",
     source: entitlement.source,
     /** The pricing seats and prices are counted under; clients take it from here, never decide it. */
     pricing: entitlement.pricing,

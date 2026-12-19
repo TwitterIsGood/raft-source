@@ -30,6 +30,7 @@ import SectionEyebrow from "../ui/SectionEyebrow";
 import { AppNotificationGroupCheckbox } from "./AppNotificationGroupCheckbox";
 import { AppNotificationEventCheckbox } from "./AppNotificationEventCheckbox";
 import { AppPermissionAccessRow } from "./AppPermissionAccessRow";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import { ALL_APP_NOTIFICATION_EVENTS as ALL_EVENTS, APP_NOTIFICATION_GROUP_META as GROUP_META, appNotificationEventLabel, permissionGroupLabel } from "./appNotificationSelection";
 import type { AppNotificationSelection } from "./appNotificationSelection";
 import { SETTING_SAVED_MS } from "./ImmediateSetting";
@@ -459,7 +460,7 @@ export function DeveloperAppNotifications({
   const copySecret = useCallback(async () => {
     if (!signingSecret) return;
     try {
-      await navigator.clipboard.writeText(signingSecret);
+      await copyTextToClipboard(signingSecret);
       setSecretState((current) => current?.clientId === clientId
         ? { ...current, copied: true }
         : current);

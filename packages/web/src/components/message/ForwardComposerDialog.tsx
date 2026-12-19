@@ -16,6 +16,7 @@ import ForwardedBundleCard from "./ForwardedBundleCard";
 import type { ForwardedBundleMetadata } from "./ForwardedBundleCard";
 import { openComposerAttachment } from "./openComposerAttachment";
 import { forwardToast } from "./forwardToast";
+import { randomId } from "../../utils/randomId";
 import ForwardComposerTargetList from "./ForwardComposerTargetList";
 import { channelLabel } from "../pickers/ChannelPicker";
 import ForwardComposerMobile from "./ForwardComposerMobile";
@@ -197,7 +198,7 @@ function useMessageForwardSource({
   const send = useCallback(async (destinations: ForwardResolved[], note: string): Promise<ForwardOutcome> => {
     let response: ForwardBatchResponse;
     try {
-      forwardRequestIdRef.current ??= crypto.randomUUID();
+      forwardRequestIdRef.current ??= randomId();
       const res = await api.post<ForwardBatchResponse>("/messages/forward", {
         destinationChannelIds: destinations.map((destination) => destination.channelId),
         requestId: forwardRequestIdRef.current,

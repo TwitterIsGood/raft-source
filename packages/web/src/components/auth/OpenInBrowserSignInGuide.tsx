@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { AuthBrandTopInset } from "../brand/AuthBrandShell";
 import { useIntl } from "react-intl";
 import type { MessageId } from "../../i18n/messages";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import { CenteredCardBrandHeader } from "./CenteredCardFrame";
 import { Button, ScrollArea, TextLink } from "@botiverse/raft-ui";
 
@@ -19,7 +20,7 @@ export default function OpenInBrowserSignInGuide({
 
   const copyLink = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(loginUrl);
+      await copyTextToClipboard(loginUrl);
       setCopyStatus("auth.openInBrowser.copied");
     } catch {
       setCopyStatus("auth.openInBrowser.copyFailed");

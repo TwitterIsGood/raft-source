@@ -20,13 +20,17 @@ export const ComposerFilePickers = memo(function ComposerFilePickers({
 }) {
   return (
     <>
+      {/* Rendered off-screen rather than `display:none`: some engines refuse to
+          open a file picker for a click on an unrendered input. */}
       <input
         ref={imageInputRef}
         data-testid="composer-media-input"
         type="file"
         accept={MEDIA_PICKER_ACCEPT}
         multiple
-        className="hidden"
+        tabIndex={-1}
+        aria-hidden
+        className="sr-only"
         onChange={onChange}
       />
 
@@ -34,7 +38,9 @@ export const ComposerFilePickers = memo(function ComposerFilePickers({
         ref={fileInputRef}
         type="file"
         multiple
-        className="hidden"
+        tabIndex={-1}
+        aria-hidden
+        className="sr-only"
         onChange={onChange}
       />
     </>

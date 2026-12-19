@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 import { Check, Copy, Link, Mail, Plus } from "lucide-react";
-import { Button, Field, Input, SegmentedControl, SegmentedControlItem, SegmentedControlLabel, Select, SelectContent, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectList, SelectTrigger, SelectValue, TextLink, helperText } from "@botiverse/raft-ui";
+import { Button, Field, Input, SegmentedControl, SegmentedControlItem, SegmentedControlLabel, Select, SelectContent, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectList, SelectTrigger, SelectValue, TextLink, helperText, toast } from "@botiverse/raft-ui";
 import { PRO_AGENT_SEAT_BLOCK_SIZE, formatBillingCapacityLimitMessage, getBillingCapacityLimitState, getBillingUsage, seatTenths, seatsFromTenths, validateEmailAddress } from "@botiverse/raft-shared";
 import { billingPricing } from "../../store/billingInfo";
 import { useServerStore } from "../../store/serverStore";
@@ -13,6 +13,7 @@ import { noteBillingEntry } from "../../analytics/billingEntry";
 import { trackFeature } from "../../analytics/features";
 import api from "../../api/client";
 import { shareableWebOrigin } from "../../utils/desktopShell";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import DialogCard from "../ui/DialogCard";
 import { DialogCardFooter, DialogCommit } from "../ui/NarrowDialog";
 import Tooltip from "../ui/Tooltip";
@@ -293,10 +294,14 @@ export default function InviteHumanDialog({
 
   const handleCopy = useCallback(async () => {
     if (!joinUrl) return;
-    await navigator.clipboard.writeText(joinUrl);
-    trackFeature("invite", "submit", { surface, variant: "link" });
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+    try {
+      await copyTextToClipboard(joinUrl);
+      trackFeature("invite", "submit", { surface, variant: "link" });
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      toast.error(formatMessage({ id: "message.chatPanel.clipboardBlocked" }));
+    }
   }, [joinUrl, surface]);
 
   const handleInviteTabChange = useCallback((val: "email" | "link" | null) => {

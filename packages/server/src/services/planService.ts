@@ -58,9 +58,9 @@ export function setBeforeServerResourceLockQueryForTest(
   beforeServerResourceLockQueryForTest = hook;
 }
 
-/** A server row's plan; a missing row counts as Free. getServerPlan and the search history window both read it here. */
+/** A server row's plan; a missing row counts as Founder. getServerPlan and the search history window both read it here. */
 function serverPlanOf(row: { plan: ServerPlan } | undefined): ServerPlan {
-  return row?.plan ?? "free";
+  return row?.plan ?? "founder";
 }
 
 /** Read the compatibility projection. License lifecycle writers update it under the server row lock.

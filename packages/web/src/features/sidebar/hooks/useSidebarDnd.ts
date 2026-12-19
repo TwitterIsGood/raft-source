@@ -3,6 +3,7 @@ import { useCallback } from "react";
 import { closestCenter, pointerWithin } from "@dnd-kit/core";
 import type { CollisionDetection, DragEndEvent, DragOverEvent, DragStartEvent } from "@dnd-kit/core";
 import { isSidebarDndProbeEnabled, recordSidebarDndCollisionBranch } from "../../../utils/sidebarDndE2eProbe";
+import { randomId } from "../../../utils/randomId";
 import type { Channel } from "../../../store/channelStore";
 import { toggleChannelActivityMute as toggleSharedChannelActivityMute } from "../../../store/channelActivityMuteToggle";
 import { isSidebarExternalSectionChannel } from "../../../components/layout/sidebarChannelVisibility";
@@ -199,7 +200,7 @@ export function useSidebarDnd(data: SidebarData, view: SidebarViewState, sync: S
     insertBefore?: string,
     moveEntries?: readonly SidebarBulkMoveEntry[],
   ) => {
-    const id = crypto.randomUUID();
+    const id = randomId();
     const section: SidebarCustomSection = { id, name: value.name, emoji: value.emoji, sortMode: "manual" };
     if (moveEntries) {
       // Multi-select mode's New section: the section and the ticked rows in it, in

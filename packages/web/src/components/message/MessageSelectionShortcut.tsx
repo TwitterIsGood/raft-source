@@ -14,6 +14,7 @@ import { emitSelectedTextQuote } from "./selectedTextQuote";
 import type { SelectedTextQuoteSource } from "./selectedTextQuote";
 import { getMessageSelectionShortcutTarget, selectionRectHasArea } from "./messageSelectionShortcutUtils";
 import type { MessageSelectionShortcutTarget } from "./messageSelectionShortcutUtils";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import { useShortcutLayer } from "../../features/shortcuts/useShortcutLayer";
 
 const COLLISION_AVOIDANCE = { side: "flip", align: "shift", fallbackAxisSide: "none" } as const;
@@ -245,7 +246,7 @@ export default function MessageSelectionShortcut() {
 
   const handleCopy = useCallback(() => {
     if (!target) return;
-    void navigator.clipboard.writeText(target.text);
+    void copyTextToClipboard(target.text).catch(() => undefined);
     dismissCurrentSelection();
     window.getSelection()?.removeAllRanges();
   }, [dismissCurrentSelection, target]);

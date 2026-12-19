@@ -22,6 +22,7 @@ import type {
   PwaInstallPlatform,
   PwaInstallSurface,
 } from "../../utils/pwaInstall";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 
 // Loaded only when the iOS install instructions sheet actually opens, keeping
 // raft-ui Drawer out of the startup bundle.
@@ -188,7 +189,7 @@ function PwaInstallPromptGate() {
 
   const copyLink = useCallback(() => {
     if (typeof window === "undefined") return;
-    void navigator.clipboard?.writeText(shareableWebUrl());
+    void copyTextToClipboard(shareableWebUrl()).catch(() => undefined);
     track("pwa_install_cta_clicked", "ios_instruction_sheet");
   }, [track]);
 

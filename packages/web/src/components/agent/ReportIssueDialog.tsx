@@ -26,6 +26,7 @@ import { useMachineStore } from "../../store/machineStore";
 import { useServerPermissions } from "../../hooks/useServerPermissions";
 import { buildFeedbackExportBundle, snapshotAgentMachine } from "../../utils/feedbackExportBundle";
 import { privacyModeState } from "../../store/privacyMode";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import type { FeedbackExportBundleV2 } from "../../utils/feedbackExportBundle";
 import { detectBrowserTimezone } from "../../utils/timeFormatting";
 import { WEB_APP_VERSION } from "../../utils/webAppVersion";
@@ -516,7 +517,7 @@ export default function ReportIssueDialog({
       `serverId: ${submittedReport.serverId}`,
       submittedReport.issueDescription ? `issueDescription:\n${submittedReport.issueDescription}` : null,
     ].filter(Boolean);
-    await navigator.clipboard.writeText(lines.join("\n"));
+    await copyTextToClipboard(lines.join("\n"));
     setReportRefCopied(true);
   }, [submittedReport]);
 

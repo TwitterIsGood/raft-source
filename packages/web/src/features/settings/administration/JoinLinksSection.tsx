@@ -1,4 +1,4 @@
-import { Button, Input, ListRow, ListRowBody, ListRowDescription, ListRowGroup } from "@botiverse/raft-ui";
+import { Button, Input, ListRow, ListRowBody, ListRowDescription, ListRowGroup, toast } from "@botiverse/raft-ui";
 import { useCallback, useState, useEffect } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { Plus, Link } from "lucide-react";
@@ -15,6 +15,7 @@ import FormField from "../../../components/ui/FormField";
 import { JoinLinkRow } from "../../../components/settings/JoinLinkRow";
 import type { JoinLinkRecord } from "../shared/inviteRecords";
 import { buildJoinLinkUrl } from "./buildJoinLinkUrl";
+import { copyTextToClipboard } from "../../../utils/selectMarkdown";
 
 export function JoinLinksSection() {
   const { formatMessage } = useIntl();
@@ -73,10 +74,14 @@ export function JoinLinksSection() {
   };
 
   const handleCopy = useCallback(async (linkId: string, token: string) => {
-    await navigator.clipboard.writeText(buildJoinLinkUrl(token));
-    trackFeature("invite", "submit", { surface: "settings", variant: "link" });
-    setCopiedLinkId(linkId);
-    window.setTimeout(() => setCopiedLinkId((current) => current === linkId ? null : current), 1500);
+    try {
+      await copyTextToClipboard(buildJoinLinkUrl(token));
+      trackFeature("invite", "submit", { surface: "settings", variant: "link" });
+      setCopiedLinkId(linkId);
+      window.setTimeout(() => setCopiedLinkId((current) => current === linkId ? null : current), 1500);
+    } catch {
+      toast.error(formatMessage({ id: "message.chatPanel.clipboardBlocked" }));
+    }
   }, []);
 
   const handleRevoke = useCallback(async (linkId: string) => {

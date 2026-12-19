@@ -26,6 +26,7 @@ import { useAppNavigate, useMobileBack, buildMessagePermalink } from "../../hook
 import { usePagePerformance } from "../../observability/usePagePerformance";
 import { resolveMessageSenderMemberFromList } from "../../utils/messageSenderMember";
 import { openMessagePlace, savedTaskMessagePlace } from "../../utils/messagePlace";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import { formatRelativeTime } from "../../utils/relativeTime";
 import AvatarSlot from "../ui/AvatarSlot";
 import PanelHeader from "../ui/PanelHeader";
@@ -101,11 +102,11 @@ const SavedItem = memo(function SavedItem({ entry, onOpenEntry, onRemoveMessage,
       routeKind,
       threadParentMessageId: isThread ? entry.parentMessageId : null,
     });
-    navigator.clipboard.writeText(url);
+    void copyTextToClipboard(url).catch(() => undefined);
   }, [serverSlug, isDm, isThread, entry.parentChannelId, entry.parentMessageId, entry.channelId, entry.messageId]);
 
   const handleCopyMarkdown = useCallback(() => {
-    navigator.clipboard.writeText(messageCardFallbackText(entry.content));
+    void copyTextToClipboard(messageCardFallbackText(entry.content)).catch(() => undefined);
   }, [entry.content]);
 
   const handleRemove = useCallback(() => {

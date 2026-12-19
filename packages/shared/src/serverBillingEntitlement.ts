@@ -142,7 +142,7 @@ export function resolveServerBillingPlanSource(
   input: ServerBillingPlanInputs | null | undefined,
   now: Date,
 ): ResolvedServerBillingPlanSource {
-  const fallbackPlan: ServerPlan = isServerPlan(input?.serverPlan) ? input.serverPlan : "free";
+  const fallbackPlan: ServerPlan = isServerPlan(input?.serverPlan) ? input.serverPlan : "founder";
   const hasSubscription = Boolean(input?.subscriptionPlan);
   const hasEntitlingSubscription = Boolean(
     input?.subscriptionPlan && input.subscriptionStatus && isSubscriptionEntitling(input.subscriptionStatus),

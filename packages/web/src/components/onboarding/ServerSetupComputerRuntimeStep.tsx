@@ -7,6 +7,7 @@ import { Check, Monitor, Terminal, X } from "lucide-react";
 import type { HostedCindyTestEntryFailureCode, ServerSetupRuntimeStatus } from "./serverSetupProjection";
 import { connectionMotionReducer, startConnectionMotion } from "./connectionMotion";
 import { formatRelativeTime } from "../../utils/relativeTime";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import { compareRuntimeCatalogOrder } from "../../utils/runtimeCatalogOrder";
 import { isLimitedRuntime, isMachineReportedCapabilities, runtimeCapabilityHintId } from "../../utils/runtimeCapabilityHint";
 import type { MessageId } from "../../i18n/messages/en";
@@ -686,7 +687,7 @@ function OfflineComputerRecovery({
   const { formatMessage, locale } = useIntl();
   const [copied, setCopied] = useState<string | null>(null);
   const copy = useCallback((command: string) => {
-    void navigator.clipboard?.writeText(command);
+    void copyTextToClipboard(command).catch(() => undefined);
     setCopied(command);
     setClockTimeout(() => setCopied(null), 1_500);
   }, []);

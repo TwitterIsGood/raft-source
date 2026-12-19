@@ -69,6 +69,7 @@ import type { AttachmentUploadRoute, RecoveryView, UploadPhaseTimings } from "..
 import { reportAttachmentUploadFinished } from "../../utils/attachmentUploadOutcomeTrace";
 import { formatComposerUploadError } from "../../utils/attachmentUploadErrorPresentation";
 import { postLegacyAttachment } from "../../utils/legacyAttachmentUpload";
+import { randomId } from "../../utils/randomId";
 import { PRIVATE_MENTION_ADD_FEATURE_FLAG_KEY, useServerFeatureFlag } from "../../store/serverFeatureFlags";
 import { ComposerQuoteBlocks, ComposerQuoteCountBadge } from "./ComposerQuoteBlocks";
 import { useComposerQuoteController } from "./useComposerQuoteController";
@@ -1246,7 +1247,7 @@ export function MessageInput({
       preview: isPreviewableImageFile(file) ? URL.createObjectURL(file) : null,
       uploadStatus: "validating",
       uploadProgress: 0,
-      uploadClientRequestId: crypto.randomUUID(),
+      uploadClientRequestId: randomId(),
     }));
     const provisionalIds = new Set(provisionalFiles.map((file) => file.id));
     const selectionGeneration = attachmentSelectionGenerationRef.current;

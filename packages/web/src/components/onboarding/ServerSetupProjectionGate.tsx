@@ -29,6 +29,7 @@ import {
 import { getComputerCommands } from "../../utils/computerSetupCommand";
 import { completeOnboardingDisplayStyle, useOnboardingDisplayStylePending } from "../../utils/onboardingDisplayStyle";
 import { getServerUrl } from "../../utils/server";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import { emitHostEvent, hasRaftHostEventBridge, readRaftHostOnboardingContext } from "../../embed/hostBridge";
 import { NATIVE_ONBOARDING_CONTRACT_VERSION } from "../../embed/nativeOnboarding";
 import { serverSetupCopyAction, trackServerSetupAction, trackServerSetupBlocked, trackServerSetupStepShown } from "../../analytics/serverSetup";
@@ -117,7 +118,7 @@ function SetupStepDialog({
 
 // Copying says so where the click happened: the button turns into a tick.
 function copyInstallCommand(_runtimeId: string, command: string) {
-  void navigator.clipboard.writeText(command).catch(() => undefined);
+  void copyTextToClipboard(command).catch(() => undefined);
 }
 
 function NativeOnboardingLoading() {

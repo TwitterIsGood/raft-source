@@ -17,6 +17,7 @@ import {
   TextLink,
   helperText,
 } from "@botiverse/raft-ui";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import { Fragment, useCallback, useState, useEffect, useEffectEvent, useMemo, useRef } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
@@ -630,7 +631,7 @@ export function IntegrationsSection({ variant = "settings" }: { variant?: "page"
     if (!createdSecret) return;
     setError("");
     try {
-      await navigator.clipboard.writeText(createdSecret);
+      await copyTextToClipboard(createdSecret);
       setSecretCopied(true);
       if (secretCopyResetRef.current) {
         window.clearTimeout(secretCopyResetRef.current);

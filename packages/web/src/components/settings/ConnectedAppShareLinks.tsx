@@ -24,6 +24,7 @@ import {
 } from "@botiverse/raft-ui";
 import api from "../../api/client";
 import { shareableWebOrigin } from "../../utils/desktopShell";
+import { copyTextToClipboard } from "../../utils/selectMarkdown";
 import FormField from "../ui/FormField";
 
 export interface ConnectedAppShareLink {
@@ -194,7 +195,7 @@ export function ConnectedAppShareLinks<TClient>({
     if (!created) return;
     onError("");
     try {
-      await navigator.clipboard.writeText(created.url);
+      await copyTextToClipboard(created.url);
       setCopied(true);
       if (copyResetRef.current) window.clearTimeout(copyResetRef.current);
       copyResetRef.current = window.setTimeout(() => {
