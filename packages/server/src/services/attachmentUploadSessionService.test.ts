@@ -364,7 +364,7 @@ test("enabled direct-upload capability projects the threshold without lowering t
     assert.deepEqual(capability.body, {
       directUploadEnabled: true,
       directUploadThresholdBytes: 10 * 1024 * 1024,
-      maxBytes: 200 * 1024 * 1024,
+      maxBytes: 1024 * 1024 * 1024,
       sessionExpiresInSeconds: 900,
     });
   } finally {
@@ -385,8 +385,8 @@ test("enabled direct-upload capability leaves no gap above the legacy transport 
     assert.equal(capability.status, 200);
     assert.deepEqual(capability.body, {
       directUploadEnabled: true,
-      directUploadThresholdBytes: 90 * 1024 * 1024,
-      maxBytes: 200 * 1024 * 1024,
+      directUploadThresholdBytes: 200 * 1024 * 1024,
+      maxBytes: 1024 * 1024 * 1024,
       sessionExpiresInSeconds: 900,
     });
   } finally {
@@ -408,7 +408,7 @@ test("disabled direct-upload admission advertises the legacy limit and refuses n
   assert.deepEqual((await service.capabilities(context)).body, {
     directUploadEnabled: false,
     directUploadThresholdBytes: null,
-    maxBytes: 50 * 1024 * 1024,
+    maxBytes: 1024 * 1024 * 1024,
     sessionExpiresInSeconds: null,
   });
   const created = await service.create(context, input(channel.id));

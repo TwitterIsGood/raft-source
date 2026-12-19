@@ -324,6 +324,8 @@ export function isAttachmentUploadEnabled(): boolean {
 
 function attachmentSizeLabel(limitBytes: number): string {
   const mebibyte = 1024 * 1024;
+  const gibibyte = 1024 * mebibyte;
+  if (limitBytes % gibibyte === 0) return `${limitBytes / gibibyte}GB`;
   return limitBytes % mebibyte === 0
     ? `${limitBytes / mebibyte}MB`
     : `${limitBytes} bytes`;

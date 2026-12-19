@@ -96,8 +96,9 @@ test("attachment single-file limit is 1GB on every plan", () => {
   assert.equal(getAttachmentFileSizeLimitBytes("founder", postTrial), MAX_PRO_ATTACHMENT_FILE_SIZE_BYTES);
   assert.equal(getAttachmentFileSizeLimitBytes("partner", postTrial), MAX_PRO_ATTACHMENT_FILE_SIZE_BYTES);
 
+  assert.equal(isOversizedUploadedFile({ size: MAX_ATTACHMENT_FILE_SIZE_BYTES }, MAX_ATTACHMENT_FILE_SIZE_BYTES), false);
   assert.equal(isOversizedUploadedFile({ size: MAX_ATTACHMENT_FILE_SIZE_BYTES + 1 }, MAX_ATTACHMENT_FILE_SIZE_BYTES), true);
-  assert.equal(isOversizedUploadedFile({ size: MAX_ATTACHMENT_FILE_SIZE_BYTES + 1 }, MAX_PRO_ATTACHMENT_FILE_SIZE_BYTES), false);
+  assert.equal(isOversizedUploadedFile({ size: MAX_PRO_ATTACHMENT_FILE_SIZE_BYTES + 1 }, MAX_PRO_ATTACHMENT_FILE_SIZE_BYTES), true);
   assert.deepEqual(buildAttachmentTooLargeResponse(MAX_PRO_ATTACHMENT_FILE_SIZE_BYTES), {
     error: "Max 1GB per file",
     errorCode: "ATTACHMENT_TOO_LARGE",
@@ -523,7 +524,7 @@ test("the default direct-upload threshold is 10 MiB and stays below the legacy t
       "unset env must fall back to the 10 MiB default, not the legacy 90 MiB cap",
     );
     // Lowering the direct threshold must still leave the legacy transport limit alone.
-    assert.equal(getLegacyAttachmentFileSizeLimitBytes("pro", postTrial), 90 * 1024 * 1024);
+    assert.equal(getLegacyAttachmentFileSizeLimitBytes("pro", postTrial), MAX_PRO_ATTACHMENT_FILE_SIZE_BYTES);
   } finally {
     if (previous === undefined) delete process.env.ATTACHMENT_DIRECT_UPLOAD_THRESHOLD_BYTES;
     else process.env.ATTACHMENT_DIRECT_UPLOAD_THRESHOLD_BYTES = previous;
